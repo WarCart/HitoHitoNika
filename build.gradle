@@ -7,7 +7,7 @@ plugins {
     id 'org.spongepowered.mixin' version '0.7.+'
 }
 
-version = '0.13.2-BETA'
+version = '1.20.1-0.13.2'
 group = 'net.warcar.hito_hito_nika' // http://maven.apache.org/guides/mini/guide-naming-conventions.html
 base {
     archivesName = mod_id

@@ -155,5 +155,12 @@
 	"entity.hito_hito_no_mi_nika.luffy": "Luffy",
 
 	"text.hito_hito_no_mi_nika.requires_infusion": "Tienes que activar Infusion de Hao para utilizar este movimiento",
-	"text.hito_hito_no_mi_nika.too_weak": "Eres demasiado debil para utilizar esta habilidad"
+	"text.hito_hito_no_mi_nika.too_weak": "Eres demasiado debil para utilizar esta habilidad",
+
+	"ability.hito_hito_no_mi_nika.gear_fifth.description.0": "The absolute peak bringing joy and freedom to those around them.",
+	"ability.hito_hito_no_mi_nika.gear_third.description.0": "By blowing air and inflating their body, the user's attacks get bigger and gain incredible strength.",
+	"text.hito_hito_no_mi_nika.the_peak": "The peak",
+	"text.hito_hito_no_mi_nika.wait_power": "Wait, power!",
+	"text.hito_hito_no_mi_nika.the_peak.desc": "I can do everything I wanted to do!! I think I can fight a bit longer... My heartbeat sounds so funny!! This is the pinnacle of what I can do!! This is... Gear 5!!!",
+	"text.hito_hito_no_mi_nika.wait_power.desc": "Stop Gear 4 from ending to fight even longer"
 }
