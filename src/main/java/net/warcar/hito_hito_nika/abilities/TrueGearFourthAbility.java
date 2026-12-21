@@ -51,7 +51,7 @@ public class TrueGearFourthAbility extends Ability {
 			ImmutablePair.of("§2Uses Haki§r", null));
 	public static final RegistryObject<AbilityCore<TrueGearFourthAbility>> INSTANCE = TrueGomuGomuNoMi.registerAbility(new AbilityCore.Builder<>("gear_fourth", "Gear Fourth", AbilityCategory.DEVIL_FRUITS, TrueGearFourthAbility::new)
 			.addDescriptionLine(DESCRIPTION).addAdvancedDescriptionLine(AbilityDescriptionLine.NEW_LINE, ChangeStatsComponent.getTooltip())
-			.setUnlockCheck(TrueGearFourthAbility::canUnlock));
+			.setUnlockCheck(TrueGearFourthAbility::canUnlock).setIcon(TrueGomuHelper.getIcon(ModMain.PROJECT_ID, "gear_fourth")));
 	private final AltModeComponent<Mode> modeComponent;
 	private final ContinuousComponent continuousComponent;
 	private final ChangeStatsComponent statsComponent;
@@ -61,7 +61,6 @@ public class TrueGearFourthAbility extends Ability {
 
 	public TrueGearFourthAbility(AbilityCore<TrueGearFourthAbility> core) {
 		super(core);
-		this.setDisplayIcon(TrueGomuHelper.getIcon(ModMain.PROJECT_ID, "gear_fourth"));
 		statsComponent = new ChangeStatsComponent(this);
 		modeComponent = new AltModeComponent<>(this, Mode.class, Mode.BOUNDMAN);
 		modeComponent.addChangeModeEvent(this::changeMode);

@@ -30,7 +30,9 @@ public class TrueGomuRocket extends Ability {
 			ImmutablePair.of("Slamming into enemies will deal damage", null));
 	public static final RegistryObject<AbilityCore<TrueGomuRocket>> INSTANCE = TrueGomuGomuNoMi.registerAbility(new AbilityCore.Builder<>("gomu_gomu_no_rocket", "Gomu Gomu no Rocket", AbilityCategory.DEVIL_FRUITS, TrueGomuRocket::new)
 			.addDescriptionLine(DESCRIPTION).setSourceHakiNature(SourceHakiNature.HARDENING).setSourceType(SourceType.PHYSICAL)
-			.addAdvancedDescriptionLine(DealDamageComponent.getTooltip(2, 100)));
+			.addAdvancedDescriptionLine(DealDamageComponent.getTooltip(2, 100))
+			.setIcon(TrueGomuHelper.getIcon(ModMain.PROJECT_ID, "Gomu Gomu no Rocket"))
+	);
 	public static final Component JET_GIANT_SHELL = TrueGomuHelper.getName("Gomu Gomu no Jet Giant Shell");
 	public static final Component DAWN_ROCKET = TrueGomuHelper.getName("Gomu Gomu no Dawn Rocket");
 	public static final Component GIANT_SHELL = TrueGomuHelper.getName("Gomu Gomu no Giant Shell");
@@ -46,7 +48,6 @@ public class TrueGomuRocket extends Ability {
 
 	public TrueGomuRocket(AbilityCore<TrueGomuRocket> core) {
 		super(core);
-		this.setDisplayIcon(TrueGomuHelper.getIcon(ModMain.PROJECT_ID, "Gomu Gomu no Rocket"));
 		this.continuousComponent = new ContinuousComponent(this);
 		this.addTickEvent(this::updateModes);
 		this.addUseEvent(this::onStartContinuityEvent);

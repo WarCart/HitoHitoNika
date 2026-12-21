@@ -37,7 +37,8 @@ import xyz.pixelatedw.mineminenomi.init.ModSounds;
 public class TrueGomuBazooka extends Ability {
 	private static final Component[] DESCRIPTION = AbilityHelper.registerDescriptionText("mineminenomi", "gomu_gomu_no_bazooka", new Pair[]{ImmutablePair.of("Hits the enemy with both hands to launch them away.", (Object)null)});
 	public static final RegistryObject<AbilityCore<TrueGomuBazooka>> INSTANCE = TrueGomuGomuNoMi.registerAbility(new AbilityCore.Builder<>("gomu_gomu_no_bazooka", "Gomu Gomu no Bazooka", AbilityCategory.DEVIL_FRUITS, TrueGomuBazooka::new)
-			.addDescriptionLine(DESCRIPTION).setSourceHakiNature(SourceHakiNature.HARDENING).setSourceType(SourceType.FIST));
+			.addDescriptionLine(DESCRIPTION).setSourceHakiNature(SourceHakiNature.HARDENING).setSourceType(SourceType.FIST)
+			.setIcon(TrueGomuHelper.getIcon(ModMain.PROJECT_ID, "Gomu Gomu no Bazooka")));
 	public static final Component JET_GRIZZLY_MAGNUM = TrueGomuHelper.getName("Gomu Gomu no Jet Grizzly Magnum");
 	public static final Component JET_GIANT_BAZOOKA = TrueGomuHelper.getName("Gomu Gomu no Jet Giant Bazooka");
 	public static final Component GIANT_DAWN_BAZOOKA = TrueGomuHelper.getName("Gomu Gomu no Giant Dawn Bazooka");
@@ -80,7 +81,6 @@ public class TrueGomuBazooka extends Ability {
 
 	public TrueGomuBazooka(AbilityCore<TrueGomuBazooka> core) {
 		super(core);
-		this.setDisplayIcon(TrueGomuHelper.getIcon(ModMain.PROJECT_ID, "Gomu Gomu no Bazooka"));
 		this.addTickEvent(this::updateModes);
 		this.chargeComponent = (new ChargeComponent(this)).addEndEvent(this::onEndCharging);
 		this.projectileComponent = new ProjectileComponent(this, this::createProjectile);

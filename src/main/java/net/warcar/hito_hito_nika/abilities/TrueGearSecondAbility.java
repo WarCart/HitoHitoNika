@@ -37,7 +37,7 @@ public class TrueGearSecondAbility extends Ability {
 			ImmutablePair.of("By speeding up their blood flow, the user gains strength, speed and mobility.", null));
 	public static final RegistryObject<AbilityCore<TrueGearSecondAbility>> INSTANCE = TrueGomuGomuNoMi.registerAbility(new AbilityCore.Builder<>("gear_second", "Gear Second", AbilityCategory.DEVIL_FRUITS, TrueGearSecondAbility::new)
 			.addDescriptionLine(DESCRIPTION).addAdvancedDescriptionLine(AbilityDescriptionLine.NEW_LINE, ChangeStatsComponent.getTooltip())
-			.setUnlockCheck(TrueGearSecondAbility::canUnlock));
+			.setUnlockCheck(TrueGearSecondAbility::canUnlock).setIcon(TrueGomuHelper.getIcon(ModMain.PROJECT_ID, "gear_second")));
 	private static final AbilityAttributeModifier JUMP_HEIGHT = new AbilityAttributeModifier(UUID.fromString("a44a9644-369a-4e18-88d9-323727d3d85b"), INSTANCE, "Gear Second Jump Modifier", 5, Operation.ADDITION);
 	private static final AbilityAttributeModifier STRENGTH_MODIFIER = new AbilityAttributeModifier(UUID.fromString("a2337b58-7e6d-4361-a8ca-943feee4f906"), INSTANCE, "Gear Second Attack Damage Modifier", 4, Operation.ADDITION);
 	private static final AbilityAttributeModifier ATTACK_SPEED_MODIFIER = new AbilityAttributeModifier(UUID.fromString("c495cf01-f3ff-4933-9805-5bb1ed9d27b0"), INSTANCE, "Gear Second Attack Speed Modifier", 4, Operation.ADDITION);
@@ -50,7 +50,6 @@ public class TrueGearSecondAbility extends Ability {
 
 	public TrueGearSecondAbility(AbilityCore<TrueGearSecondAbility> core) {
 		super(core);
-		this.setDisplayIcon(TrueGomuHelper.getIcon(ModMain.PROJECT_ID, "gear_second"));
 		this.continuousComponent = new ContinuousComponent(this, true);
 		this.statsComponent = new ChangeStatsComponent(this);
 		this.statsComponent.addAttributeModifier(ModAttributes.JUMP_HEIGHT.get(), JUMP_HEIGHT);
