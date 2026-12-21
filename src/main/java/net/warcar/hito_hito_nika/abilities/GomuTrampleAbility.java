@@ -23,6 +23,7 @@ import xyz.pixelatedw.mineminenomi.api.helpers.AbilityHelper;
 import xyz.pixelatedw.mineminenomi.api.helpers.AbilityTooltipsHelper;
 import xyz.pixelatedw.mineminenomi.api.protection.DefaultProtectionRules;
 import xyz.pixelatedw.mineminenomi.api.util.Result;
+import xyz.pixelatedw.mineminenomi.config.ServerConfig;
 import xyz.pixelatedw.mineminenomi.data.entity.AbilityData;
 import xyz.pixelatedw.mineminenomi.init.ModParticleEffects;
 import xyz.pixelatedw.mineminenomi.init.ModTags;
@@ -36,7 +37,8 @@ public class GomuTrampleAbility extends PassiveAbility {
     public static final DeferredHolder<AbilityCore<?>, AbilityCore<GomuTrampleAbility>> INSTANCE = TrueGomuGomuNoMi.registerAbility(new AbilityCore.Builder<>("gomu_trample", "Gomu Trample", AbilityCategory.DEVIL_FRUITS, AbilityType.PASSIVE, GomuTrampleAbility::new)
             .addDescriptionLine(DESCRIPTION).addDescriptionLine(AbilityDescriptionLine.NEW_LINE, AbilityTooltipsHelper.getRequiredMorphTooltip(TrueMorphs.GIANT::get))
             .addAdvancedDescriptionLine(AbilityDescriptionLine.NEW_LINE, RangeComponent.getTooltip(5.0F, RangeType.AOE), DealDamageComponent.getTooltip(8.0F))
-            .setSourceHakiNature(SourceHakiNature.HARDENING).setSourceType(SourceType.FIST).setUnlockCheck(TrueGearFifthAbility::canUnlock));
+            .setSourceHakiNature(SourceHakiNature.HARDENING).setSourceType(SourceType.FIST).setUnlockCheck(TrueGearFifthAbility::canUnlock)
+            .setHidden(ServerConfig::hasAwakeningsEnabled));
     private final RangeComponent rangeComponent = new RangeComponent(this);
     private final DealDamageComponent dealDamageComponent = new DealDamageComponent(this);
     private final BreakingBlocksParticleEffect.Details details;

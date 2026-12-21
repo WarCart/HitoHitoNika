@@ -19,6 +19,7 @@ import xyz.pixelatedw.mineminenomi.api.abilities.components.ProjectileComponent;
 import xyz.pixelatedw.mineminenomi.api.damagesources.SourceHakiNature;
 import xyz.pixelatedw.mineminenomi.api.damagesources.SourceType;
 import xyz.pixelatedw.mineminenomi.api.helpers.AbilityUseConditions;
+import xyz.pixelatedw.mineminenomi.config.ServerConfig;
 import xyz.pixelatedw.mineminenomi.init.ModEffects;
 import xyz.pixelatedw.mineminenomi.init.ModParticleEffects;
 
@@ -27,9 +28,10 @@ public class MoguraPistolAbility extends Ability {
     private static final int COOLDOWN = 400;
     private static final int CHARGE_TIME = 10;
     public static final DeferredHolder<AbilityCore<?>, AbilityCore<MoguraPistolAbility>> INSTANCE = TrueGomuGomuNoMi.registerAbility(new AbilityCore.Builder<>("gomu_gomu_no_mogura_pistol", "Gomu Gomu no Mogura Pistol", AbilityCategory.DEVIL_FRUITS, MoguraPistolAbility::new)
-            .addDescriptionLine(DESCRIPTION).addAdvancedDescriptionLine(AbilityDescriptionLine.NEW_LINE, CooldownComponent.getTooltip(COOLDOWN), ChargeComponent.getTooltip(CHARGE_TIME))
-            .addAdvancedDescriptionLine(ProjectileComponent.getProjectileTooltips()).setSourceHakiNature(SourceHakiNature.HARDENING)
-            .setSourceType(SourceType.FIST).setUnlockCheck(TrueGearFifthAbility::canUnlock)
+                    .addDescriptionLine(DESCRIPTION).addAdvancedDescriptionLine(AbilityDescriptionLine.NEW_LINE, CooldownComponent.getTooltip(COOLDOWN), ChargeComponent.getTooltip(CHARGE_TIME))
+                    .addAdvancedDescriptionLine(ProjectileComponent.getProjectileTooltips()).setSourceHakiNature(SourceHakiNature.HARDENING)
+                    .setSourceType(SourceType.FIST).setUnlockCheck(TrueGearFifthAbility::canUnlock)
+                    .setHidden(ServerConfig::hasAwakeningsEnabled)
             );
     private final ChargeComponent chargeComponent = (new ChargeComponent(this)).addTickEvent(this::duringChargeEvent).addEndEvent(this::endChargeEvent);
     private final ProjectileComponent projectileComponent = new ProjectileComponent(this, this::createProjectile);

@@ -40,7 +40,8 @@ import java.util.Map;
 public class TrueGomuGatling extends Ability {
 	private static final Component[] DESCRIPTION = AbilityHelper.registerDescriptionText("mineminenomi", "gomu_gomu_no_gatling", new Pair[]{ImmutablePair.of("Rapidly punches enemies in front of the user.", (Object)null)});
 	public static final DeferredHolder<AbilityCore<?>, AbilityCore<TrueGomuGatling>> INSTANCE = TrueGomuGomuNoMi.registerAbility(new AbilityCore.Builder<>("gomu_gomu_no_gatling", "Gomu Gomu no Gatling", AbilityCategory.DEVIL_FRUITS, TrueGomuGatling::new)
-			.addDescriptionLine(DESCRIPTION).setSourceHakiNature(SourceHakiNature.HARDENING).setSourceType(SourceType.FIST));
+			.addDescriptionLine(DESCRIPTION).setSourceHakiNature(SourceHakiNature.HARDENING).setSourceType(SourceType.FIST)
+			.setIcon(TrueGomuHelper.getIcon(MineMineNoMi.PROJECT_ID, "Gomu Gomu no Gatling")));
 	public static final Component ROC_GATLING = TrueGomuHelper.getName("Gomu Gomu no Roc Gatling");
 	public static final Component JET_ELEPHANT_GATLING = TrueGomuHelper.getName("Gomu Gomu no Jet Elephant Gatling");
 	public static final Component JET_GIANT_GATLING = TrueGomuHelper.getName("Gomu Gomu no Jet Giant Gatling");
@@ -88,7 +89,6 @@ public class TrueGomuGatling extends Ability {
 
 	public TrueGomuGatling(AbilityCore<TrueGomuGatling> core) {
 		super(core);
-		this.setDisplayIcon(TrueGomuHelper.getIcon(MineMineNoMi.PROJECT_ID, "Gomu Gomu no Gatling"));
 		this.addTickEvent(this::updateModes);
 		this.addUseEvent(this::onStartContinuityEvent);
 		this.continuousComponent = new ContinuousComponent(this);

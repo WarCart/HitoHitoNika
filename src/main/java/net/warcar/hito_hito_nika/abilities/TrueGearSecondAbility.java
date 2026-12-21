@@ -35,7 +35,7 @@ public class TrueGearSecondAbility extends Ability {
 			ImmutablePair.of("By speeding up their blood flow, the user gains strength, speed and mobility.", null));
 	public static final DeferredHolder<AbilityCore<?>, AbilityCore<TrueGearSecondAbility>> INSTANCE = TrueGomuGomuNoMi.registerAbility(new AbilityCore.Builder<>("gear_second", "Gear Second", AbilityCategory.DEVIL_FRUITS, TrueGearSecondAbility::new)
 			.addDescriptionLine(DESCRIPTION).addAdvancedDescriptionLine(AbilityDescriptionLine.NEW_LINE, ChangeStatsComponent.getTooltip())
-			.setUnlockCheck(TrueGearSecondAbility::canUnlock));
+			.setUnlockCheck(TrueGearSecondAbility::canUnlock).setIcon(TrueGomuHelper.getIcon(MineMineNoMi.PROJECT_ID, "gear_second")));
 	private static final AttributeModifier JUMP_HEIGHT = new AttributeModifier(INSTANCE.getId(), 5, Operation.ADD_VALUE);
 	private static final AttributeModifier STRENGTH_MODIFIER = new AttributeModifier(INSTANCE.getId(), 4, Operation.ADD_VALUE);
 	private static final AttributeModifier ATTACK_SPEED_MODIFIER = new AttributeModifier(INSTANCE.getId(), 4, Operation.ADD_VALUE);
@@ -48,7 +48,6 @@ public class TrueGearSecondAbility extends Ability {
 
 	public TrueGearSecondAbility(AbilityCore<TrueGearSecondAbility> core) {
 		super(core);
-		this.setDisplayIcon(TrueGomuHelper.getIcon(MineMineNoMi.PROJECT_ID, "gear_second"));
 		this.continuousComponent = new ContinuousComponent(this, true);
 		this.statsComponent = new ChangeStatsComponent(this);
 		this.statsComponent.addAttributeModifier(ModAttributes.JUMP_HEIGHT, JUMP_HEIGHT);

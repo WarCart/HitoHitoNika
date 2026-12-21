@@ -38,7 +38,7 @@ import java.util.HashMap;
 public class TrueGearThirdAbility extends Ability {
 	private static final Component[] DESCRIPTION = TrueGomuHelper.registerDescriptionText("gear_third", new Pair[]{ImmutablePair.of("By blowing air and inflating their body, the user's attacks get bigger and gain incredible strength.", (Object)null)});
 	public static final DeferredHolder<AbilityCore<?>, AbilityCore<TrueGearThirdAbility>> INSTANCE = TrueGomuGomuNoMi.registerAbility(new AbilityCore.Builder<>("gear_third", "Gear Third", AbilityCategory.DEVIL_FRUITS, TrueGearThirdAbility::new)
-			.addDescriptionLine(DESCRIPTION).setUnlockCheck(TrueGearThirdAbility::canUnlock));
+			.addDescriptionLine(DESCRIPTION).setUnlockCheck(TrueGearThirdAbility::canUnlock).setIcon(TrueGomuHelper.getIcon(MineMineNoMi.PROJECT_ID, "gear_third")));
 	private static final AttributeModifier SPEED_MODIFIER;
 	private static final AttributeModifier JUMP_MODIFIER;
 	private static final AttributeModifier ARMOR_MODIFIER;
@@ -56,7 +56,6 @@ public class TrueGearThirdAbility extends Ability {
 
 	public TrueGearThirdAbility(AbilityCore<TrueGearThirdAbility> core) {
 		super(core);
-		this.setDisplayIcon(TrueGomuHelper.getIcon(MineMineNoMi.PROJECT_ID, "gear_third"));
 		modeComponent = new AltModeComponent<>(this, Mode.class, Mode.NORMAL);
 		this.modeComponent.addChangeModeEvent(this::onModeChange);
 		this.continuousComponent = new ContinuousComponent(this, true);

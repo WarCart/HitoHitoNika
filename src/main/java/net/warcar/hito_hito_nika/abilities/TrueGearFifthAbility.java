@@ -27,6 +27,7 @@ import xyz.pixelatedw.mineminenomi.api.abilities.*;
 import xyz.pixelatedw.mineminenomi.api.abilities.components.ChangeStatsComponent;
 import xyz.pixelatedw.mineminenomi.api.abilities.components.ContinuousComponent;
 import xyz.pixelatedw.mineminenomi.api.abilities.components.SkinOverlayComponent;
+import xyz.pixelatedw.mineminenomi.config.ServerConfig;
 import xyz.pixelatedw.mineminenomi.data.entity.AbilityData;
 import xyz.pixelatedw.mineminenomi.data.entity.DevilFruitData;
 import xyz.pixelatedw.mineminenomi.init.ModAbilityComponents;
@@ -37,11 +38,10 @@ import xyz.pixelatedw.mineminenomi.init.i18n.ModI18nAbilities;
 
 import java.util.HashMap;
 
-import static xyz.pixelatedw.mineminenomi.api.abilities.AbilityOverlay.RenderType.ENERGY;
-
 public class TrueGearFifthAbility extends Ability {
 	private static final Component[] DESCRIPTION = TrueGomuHelper.registerDescriptionText("gear_fifth", new Pair[]{ImmutablePair.of("The absolute peak bringing joy and freedom to those around them.", (Object)null)});
-	public static final DeferredHolder<AbilityCore<?>, AbilityCore<TrueGearFifthAbility>> INSTANCE = TrueGomuGomuNoMi.registerAbility(new AbilityCore.Builder<>("gear_fifth", "Gear Fifth", AbilityCategory.DEVIL_FRUITS, TrueGearFifthAbility::new).setUnlockCheck(TrueGearFifthAbility::canUnlock)
+	public static final DeferredHolder<AbilityCore<?>, AbilityCore<TrueGearFifthAbility>> INSTANCE = TrueGomuGomuNoMi.registerAbility(new AbilityCore.Builder<>("gear_fifth", "Gear Fifth", AbilityCategory.DEVIL_FRUITS, TrueGearFifthAbility::new)
+			.setUnlockCheck(TrueGearFifthAbility::canUnlock).setHidden(ServerConfig::hasAwakeningsEnabled)
             .addDescriptionLine(DESCRIPTION).addAdvancedDescriptionLine(AbilityDescriptionLine.NEW_LINE, ChangeStatsComponent.getTooltip()));
 	private final ContinuousComponent continuousComponent;
 	private final ChangeStatsComponent statsComponent;
@@ -54,7 +54,7 @@ public class TrueGearFifthAbility extends Ability {
 
 	public TrueGearFifthAbility(AbilityCore<TrueGearFifthAbility> core) {
 		super(core);
-		overlayComponent = new SkinOverlayComponent(this, new AbilityOverlay.Builder().setColor("#ffffff30").setRenderType(ENERGY).build());
+		overlayComponent = new SkinOverlayComponent(this, new AbilityOverlay.Builder().setColor("#ffffff30").setRenderType(AbilityOverlay.RenderType.ENERGY).build());
 		continuousComponent = new ContinuousComponent(this, true);
 		this.continuousComponent.addEndEvent(this::afterContinuityStop);
 		this.addUseEvent(this::onStartContinuity);

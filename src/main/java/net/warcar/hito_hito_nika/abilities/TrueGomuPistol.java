@@ -40,7 +40,8 @@ import xyz.pixelatedw.mineminenomi.init.ModSounds;
 public class TrueGomuPistol extends Ability {
 	private static final Component[] DESCRIPTION = AbilityHelper.registerDescriptionText("mineminenomi", "gomu_gomu_no_pistol", new Pair[]{ImmutablePair.of("The user stretches their arm to punch the opponent.", (Object)null)});
 	public static final DeferredHolder<AbilityCore<?>, AbilityCore<TrueGomuPistol>> INSTANCE = TrueGomuGomuNoMi.registerAbility(new AbilityCore.Builder<>("gomu_gomu_no_pistol", "Gomu Gomu no Pistol", AbilityCategory.DEVIL_FRUITS, TrueGomuPistol::new)
-			.addDescriptionLine(DESCRIPTION).setSourceHakiNature(SourceHakiNature.HARDENING).setSourceType(SourceType.FIST));
+			.addDescriptionLine(DESCRIPTION).setSourceHakiNature(SourceHakiNature.HARDENING).setSourceType(SourceType.FIST)
+			.setIcon(TrueGomuHelper.getIcon(MineMineNoMi.PROJECT_ID, "Gomu Gomu no Pistol")));
 	public static final Component BAJRANG_GUN = TrueGomuHelper.getName("Gomu Gomu no Bajrang Gun");
 	public static final Component ROC_GUN = TrueGomuHelper.getName("Gomu Gomu no Roc Gun");
 	public static final Component JET_ELEPHANT_GUN = TrueGomuHelper.getName("Gomu Gomu no Jet Elephant Gun");
@@ -90,7 +91,6 @@ public class TrueGomuPistol extends Ability {
 
 	public TrueGomuPistol(AbilityCore<TrueGomuPistol> core) {
 		super(core);
-		this.setDisplayIcon(TrueGomuHelper.getIcon(MineMineNoMi.PROJECT_ID, "Gomu Gomu no Pistol"));
 		this.addTickEvent(this::updateModes);
 		chargeComponent = new ChargeComponent(this);
 		projectileComponent = new ProjectileComponent(this, this::createProjectile);

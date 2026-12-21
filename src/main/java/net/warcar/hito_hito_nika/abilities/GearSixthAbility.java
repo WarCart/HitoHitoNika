@@ -13,13 +13,13 @@ import xyz.pixelatedw.mineminenomi.api.abilities.IAbility;
 import xyz.pixelatedw.mineminenomi.api.abilities.components.ContinuousComponent;
 
 public class GearSixthAbility extends Ability {
-	public static final DeferredHolder<AbilityCore<?>, AbilityCore<GearSixthAbility>> INSTANCE = TrueGomuGomuNoMi.registerSixthGear(new AbilityCore.Builder<>("gear_sixth", "Gear Sixth", AbilityCategory.DEVIL_FRUITS, GearSixthAbility::new));
+	public static final DeferredHolder<AbilityCore<?>, AbilityCore<GearSixthAbility>> INSTANCE = TrueGomuGomuNoMi.registerSixthGear(new AbilityCore.Builder<>("gear_sixth", "Gear Sixth", AbilityCategory.DEVIL_FRUITS, GearSixthAbility::new)
+			.setIcon(TrueGomuHelper.getIcon(MineMineNoMi.PROJECT_ID, "Gomu Gomu no Pistol")));
 	public static final Component NAME = TrueGomuHelper.getName("Gomu Gomu no Strange Pistol", "gear_sixth");
 	private final ContinuousComponent continuousComponent;
 
 	public GearSixthAbility(AbilityCore<GearSixthAbility> core) {
 		super(core);
-		this.setDisplayIcon(TrueGomuHelper.getIcon(MineMineNoMi.PROJECT_ID, "Gomu Gomu no Pistol"));
 		this.setDisplayName(NAME);
 		continuousComponent = new ContinuousComponent(this, true);
 		this.addUseEvent(this::onStartContinuity);
